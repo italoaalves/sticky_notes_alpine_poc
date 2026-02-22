@@ -1,5 +1,5 @@
 class NotesController < ApplicationController
-  before_action :set_note, only: [:update, :destroy]
+  before_action :set_note, only: [ :update, :destroy ]
 
   def index
     @notes = Note.all
