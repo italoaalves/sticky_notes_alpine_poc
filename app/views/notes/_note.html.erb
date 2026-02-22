@@ -1,0 +1,30 @@
+<div
+  id="note-<%= note.id %>"
+  x-data="stickyNote(<%= note.x || 100 %>, <%= note.y || 100 %>, <%= note.id %>, '<%= j note.content %>', <%= note.z_index %>)"
+  @mousedown="startDrag($event)"
+  :class="{ 'shadow-2xl': dragging, 'shadow-lg': !dragging }"
+  :style="{ left: x + 'px', top: y + 'px', zIndex: zIndex }"
+  class="absolute bg-yellow-200 p-4 rounded-lg select-none w-64 shadow-lg cursor-move transition-shadow"
+>
+  <form x-show="editing" @submit.prevent="saveContent()" class="flex flex-col h-full">
+    <textarea
+      x-model="content"
+      class="w-full p-2 border rounded resize-none mb-4 flex-1"
+      placeholder="Type your note..."
+    ></textarea>
+
+    <div class="flex justify-end space-x-2">
+      <button type="submit" class="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600 transition">Save</button>
+      <button type="button" @click="editing = false" class="px-3 py-1 bg-gray-400 text-white rounded hover:bg-gray-500 transition">Cancel</button>
+      <button type="button" @click="deleteNote()" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition">Delete</button>
+    </div>
+  </form>
+
+  <div x-show="!editing" class="flex flex-col h-full justify-between">
+    <div class="flex-1 mb-4"><span x-text="content"></span></div>
+    <div class="flex justify-end space-x-2">
+      <button @click="editing = true" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition">Edit</button>
+      <button @click="deleteNote()" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition">Delete</button>
+    </div>
+  </div>
+</div>
